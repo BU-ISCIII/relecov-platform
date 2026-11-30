@@ -57,7 +57,7 @@ services:
       context: "../relecov-iskylims"
       dockerfile: "Dockerfile"
       args:
-        GIT_REVISION: ${GIT_REVISION:-current}
+        GIT_REVISION: ${RELECOV_ISKYLIMS_GIT_REVISION:-current}
         # Fixed internal path used only while install.sh reads the build secret.
         INSTALL_CONF: "conf/.runtime_install_settings.txt"
         USE_INSTALL_CONF_SECRET: "true"

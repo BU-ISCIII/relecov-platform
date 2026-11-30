@@ -86,7 +86,8 @@ set_application_running_mount_permissions() {
 }
 # END BU-ISCIII APPLICATION: deployment-hooks
 
-action="install"; mode="production"; engine="docker"; git_revision="current"
+action="install"; mode="production"; engine="docker"
+git_revision="current"; iskylims_git_revision="current"
 install_conf=""; compose_file=""; compose_env_file=""
 install_conf_map_entries=(); migration_script_before=(); migration_script_after=()
 demo_data=""; demo_data_service=""; demo_data_map_entries=()
@@ -101,9 +102,10 @@ Options:
   --action install|upgrade|fix-permissions
   --test
   --engine docker|podman
-  --git_revision <branch|tag|commit|current>
-  --install_conf <path>              First application service only.
-  --install_conf_map <component,path>  Repeat for application and add-on overrides.
+  --git_revision <branch|tag|commit|current>          Revision for RELECOV-platform.
+  --iskylims_git_revision <branch|tag|commit|current> Revision for relecov-iskylims.
+  --install_conf <path>                               First application service only.
+  --install_conf_map <component,path>                 Repeat for application and add-on overrides.
   --compose_file <path>
   --script_before <name[,args]>
   --script_after <name[,args]>
@@ -224,6 +226,7 @@ prepare_compose_environment() {
     )
     local -a deployment_values=(
         "GIT_REVISION|$git_revision"
+        "RELECOV_ISKYLIMS_GIT_REVISION|$iskylims_git_revision"
         "RELECOV_PLATFORM_IMAGE|relecov-platform:local"
         "RELECOV_ISKYLIMS_IMAGE|relecov-iskylims:local"
     )
@@ -413,7 +416,7 @@ bootstrap_service() {
             [[ "$runtime_conf" == /* ]] || runtime_conf="$repo_path/$runtime_conf"
             uid="$(service_uid "$service_name")"; gid="$(service_gid "$service_name")"
             stage_container_runtime_config "$container_id" "${install_conf_host_by_service[$service_name]}" "$runtime_conf" "$uid" "$gid"
-            args=(--bootstrap "$deployment_action" --git_revision "$git_revision" --conf "$runtime_conf" --skip_apache_restart)
+            args=(--bootstrap "$deployment_action" --git_revision "$iskylims_git_revision" --conf "$runtime_conf" --skip_apache_restart)
             [ "$load_tables" = false ] || args+=(--tables)
             [ "$skip_tables" = false ] || args+=(--skip_tables)
             for hook in "${migration_script_before[@]}"; do args+=(--script_before "$hook"); done
@@ -446,7 +449,7 @@ build_production_service() {
         relecov-iskylims)
             engine_build --no-cache --file "$context/$dockerfile" \
                 --secret "id=install_conf,src=${install_conf_host_by_service[$service_name]}" \
-                --build-arg GIT_REVISION="$git_revision" \
+                --build-arg GIT_REVISION="$iskylims_git_revision" \
                 --build-arg INSTALL_CONF="$(service_container_install_conf "$service_name")" \
                 --build-arg USE_INSTALL_CONF_SECRET=true \
                 --build-arg RENDER_DJANGO_SETTINGS=false \
@@ -468,6 +471,7 @@ while (($#)); do
         --test) mode="test"; shift ;;
         --engine) engine="${2:-}"; shift 2 ;;
         --git_revision) git_revision="${2:-}"; shift 2 ;;
+        --iskylims_git_revision) iskylims_git_revision="${2:-}"; shift 2 ;;
         --install_conf) install_conf="${2:-}"; shift 2 ;;
         --install_conf_map) install_conf_map_entries+=("${2:-}"); shift 2 ;;
         --compose_file) compose_file="${2:-}"; shift 2 ;;
