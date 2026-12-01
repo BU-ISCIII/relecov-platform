@@ -115,7 +115,7 @@ Para un checkout nuevo:
 
 ```bash
 cd /opt/containers_apps/relecov-platform
-git clone https://github.com/BU-ISCIII/relecov-platform.git relecov-platform
+git clone https://gitlab.isciii.es/bu-isciii/relecov-platform.git relecov-platform
 cd relecov-platform
 git checkout <revision-aprobada>
 ```
