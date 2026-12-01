@@ -52,7 +52,7 @@ services:
       context: "../relecov-iskylims"
       dockerfile: "Dockerfile"
       args:
-        GIT_REVISION: ${RELECOV_ISKYLIMS_GIT_REVISION:-current}
+        GIT_REVISION: ${GIT_REVISION:-current}
         # Safe committed test settings are available inside the build context.
         INSTALL_CONF: "conf/docker_test_settings.txt"
         USE_INSTALL_CONF_SECRET: "false"
