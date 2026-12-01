@@ -57,7 +57,8 @@ propio storage y no debe modificarse manualmente.
 /opt/containers_apps/
 └── relecov-platform/
     ├── backup/                         # Backups locales opcionales
-    └── relecov-platform/               # Clone Git y configuracion protegida
+    ├── relecov-platform/               # Clone Git principal y configuracion protegida
+    └── relecov-iskylims/               # Clone Git dependencia `relecov-iskylims` y configuracion protegida
 
 /srv/containers/
 ├── backup/
@@ -96,6 +97,8 @@ Persistencia declarada por el despliegue:
 
 ## Preparar checkout y backup
 
+> **IMPORTANTE: `sudo` SOLO EN ESTE APARTADO**
+
 Crear solo las ubicaciones necesarias para obtener el codigo y guardar backups.
 Sustituir `<usuario-podman>` por la cuenta que ejecutara siempre Podman y el
 instalador; normalmente es la cuenta de la sesion actual. Los binds y logs se
@@ -109,25 +112,59 @@ sudo chown -R <usuario-podman>:<usuario-podman> \
   /srv/containers/backup/relecov-platform
 ```
 
+> De aquí en adelante, ejecuta todos los comandos como
+> `<usuario-podman>` y sin `sudo`.
+
 ## Actualizar codigo
 
 Para un checkout nuevo:
 
 ```bash
 cd /opt/containers_apps/relecov-platform
+
+# Repositorio del servicio relecov-iskylims
+git clone https://gitlab.isciii.es/bu-isciii/iSkyLIMS.git relecov-iskylims
+cd relecov-iskylims
+git checkout <revision-aprobada-relecov-iskylims>
+cd ..
+
+# Aplicación principal
 git clone https://gitlab.isciii.es/bu-isciii/relecov-platform.git relecov-platform
 cd relecov-platform
 git checkout <revision-aprobada>
-cd ..
-git clone https://gitlab.isciii.es/bu-isciii/iSkyLIMS.git relecov-iskylims
-cd relecov-iskylims
-git checkout <revision-aprobada-relecov-iskylism>
-cd ..
 ```
 
-En un checkout existente, verificar primero que no haya cambios locales y
-cambiar a la revision entregada mediante el procedimiento Git de la institucion.
-Registrar el commit exacto con `git rev-parse HEAD`.
+> De aquí en adelante, todo se ejecuta desde la carpeta en la que estás
+> `relecov-platform`
+
+En cada checkout existente (el principal y cada dependencia), ejecutar estos
+pasos desde la raiz de su repositorio. Usa la URL institucional correspondiente:
+`REPOSITORY_URL` para el checkout principal y `SERVICES.<nombre>.REPOSITORY_URL`
+para cada dependencia. Si `git status --short` muestra cambios, resolverlos
+antes de continuar.
+
+```bash
+git status --short
+git remote set-url origin "<URL-institucional-del-repositorio>"
+git fetch origin --tags
+```
+
+Si la revision aprobada es una etiqueta o un commit, seleccionar esa revision
+exacta; no ejecutar `git pull`:
+
+```bash
+git checkout "<revision-aprobada>"
+```
+
+Si la revision aprobada es la rama `main`, actualizarla solo mediante avance
+rapido, sin crear commits de merge locales:
+
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+Registrar el commit desplegado con `git rev-parse HEAD`.
 
 ## Configurar los ajustes de produccion
 
@@ -180,20 +217,20 @@ PODMAN_USER='<usuario-podman>'
   source deployment/settings/relecov-platform_production_settings.txt
   : "${HOST_LOG_PATH:?HOST_LOG_PATH is required for relecov-platform}"
   : "${DJANGO_SETTINGS_PATH:?DJANGO_SETTINGS_PATH is required for relecov-platform}"
-  sudo install -d -o "$PODMAN_USER" -g "$PODMAN_USER" \
+  install -d -o "$PODMAN_USER" -g "$PODMAN_USER" \
     "$HOST_LOG_PATH" "$(dirname "$DJANGO_SETTINGS_PATH")"
 )
 (
   source deployment/settings/relecov-iskylims_production_settings.txt
   : "${HOST_LOG_PATH:?HOST_LOG_PATH is required for relecov-iskylims}"
   : "${DJANGO_SETTINGS_PATH:?DJANGO_SETTINGS_PATH is required for relecov-iskylims}"
-  sudo install -d -o "$PODMAN_USER" -g "$PODMAN_USER" \
+  install -d -o "$PODMAN_USER" -g "$PODMAN_USER" \
     "$HOST_LOG_PATH" "$(dirname "$DJANGO_SETTINGS_PATH")"
 )
 (
   source deployment/settings/apache_production_settings.txt
   : "${APACHE_LOG_PATH:?APACHE_LOG_PATH is required for apache}"
-  sudo install -d -o "$PODMAN_USER" -g "$PODMAN_USER" \
+  install -d -o "$PODMAN_USER" -g "$PODMAN_USER" \
     "$APACHE_LOG_PATH"
 )
 ```
