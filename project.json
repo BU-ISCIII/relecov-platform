@@ -24,7 +24,8 @@
       "IMAGE": "relecov-iskylims:local",
       "INSTALL_CONF": "../relecov-iskylims/conf/docker_production_settings.txt",
       "TEST_INSTALL_CONF": "../relecov-iskylims/conf/docker_test_settings.txt",
-      "PROJECT_MODULE": "iskylims"
+      "PROJECT_MODULE": "iskylims",
+      "REPOSITORY_URL": "https://github.com/BU-ISCIII/iskylims.git"
     }
   },
   "ADDONS": {

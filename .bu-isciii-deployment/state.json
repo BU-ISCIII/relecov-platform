@@ -29,6 +29,7 @@
         "INSTALL_CONF": "../relecov-iskylims/conf/docker_production_settings.txt",
         "PROFILE": "django",
         "PROJECT_MODULE": "iskylims",
+        "REPOSITORY_URL": "https://github.com/BU-ISCIII/iskylims.git",
         "TEST_INSTALL_CONF": "../relecov-iskylims/conf/docker_test_settings.txt"
       },
       "relecov-platform": {
