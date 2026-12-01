@@ -118,6 +118,11 @@ cd /opt/containers_apps/relecov-platform
 git clone https://gitlab.isciii.es/bu-isciii/relecov-platform.git relecov-platform
 cd relecov-platform
 git checkout <revision-aprobada>
+cd ..
+git clone https://gitlab.isciii.es/bu-isciii/iSkyLIMS.git relecov-iskylims
+cd relecov-iskylims
+git checkout <revision-aprobada-relecov-iskylism>
+cd ..
 ```
 
 En un checkout existente, verificar primero que no haya cambios locales y
