@@ -16,7 +16,7 @@
     },
     "APP_NAME": "RELECOV Platform",
     "APP_SLUG": "relecov-platform",
-    "APP_VERSION": "1.0.0",
+    "APP_VERSION": "1.0.1",
     "DEFAULT_BRANCH": "develop",
     "DESCRIPTION": "Integrated RELECOV metadata, validation, submission, LIMS, and visualization platform.",
     "PYTHON_VERSION": "3.11",
@@ -49,7 +49,7 @@
     ".github/DJANGO_MIGRATIONS.md": "812f598c85b7f6766773819b42ba1dda4015388d34ce6f021e37d98f1238ada5",
     ".gitignore": "30a0833eacc410ff35ab77bed07f86d650f7d4081c530c63205fb36f186317aa",
     "Dockerfile": "e3ce0f9db930aac0e8d4defc9d04d1509c676df16e033bb8cf9b02dfa3f006a1",
-    "LEAME.md": "3bbb0c58b8f35134e03c3d42fbf9f5bf6476db66eba8083bd8f678c389e2c459",
+    "LEAME.md": "5ab20d84ce47c8a43311508c0b539e79182fbf774689ce8f584e8a49069deef2",
     "README.md": "8edb645af776de9542c6de1481b0f52b32018529e164f3c2de7628859eb3018f",
     "conf/INSTALL_SETTINGS.md": "52712bbc3bf6fcb7a8de62a5945e2b8f4f764dd57e342b68930dc4f7a8cb08a3",
     "conf/apache/00-logs.conf": "3c2ab4e693e528d2cad37c0c5bb0bc4511803a7f206b339182de192d4e398092",
@@ -65,7 +65,7 @@
     "conf/samba/samba_test_settings.txt": "c383b88d43de8d65886cdd2b45bf9f27d91f5f3fe290f8f82378578fbeeff0b2",
     "conf/template_settings.py": "5a850d3f2cafa90afd35d8a031f635502228148baef0c03ba5a110ab88ac1fd2",
     "conf/urls.py": "ba03ce86d9ad36b1b36d431f75360ed61bdef4371fbdca4922329c03d208996b",
-    "container_install.sh": "62802f34766edd02dec433953cc1b0d2252e789e45de36f7143db452682bb5aa",
+    "container_install.sh": "92cf3f19179c8d4455e5c74b195aa00701271a5703c7370629a282100eb2338a",
     "deployment_health/README.md": "3d7c4295938708813369deeac9edc0eb8fe2153c77d03f9138febf3aed715aa5",
     "deployment_health/__init__.py": "bedcff132309f8970b1ca72fcea20c7cb38bb727d48f82d96dbf7104922abda0",
     "deployment_health/urls.py": "07e650212769881297faa2ad3b3f6569f3fd527ef57286f3877f15135efd7ad1",
@@ -79,6 +79,6 @@
     "scripts/smoke_test.sh": "c82ec66b1767741707d877043191fdca25cc4eedc08d01e21977333334515dbb"
   },
   "source": "BU-ISCIII deployment standards",
-  "standard_revision": "cfc248035034db07eff33c7e4147e63a1456a92d",
+  "standard_revision": "3e85e73e92b7ab7220b98ce3863d224dea76a2e8",
   "standard_version": "0.1.0"
 }

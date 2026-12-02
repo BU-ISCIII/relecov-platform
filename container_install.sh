@@ -7,7 +7,7 @@ source "$script_dir/deployment/lib/container/common.sh"
 # shellcheck disable=SC1091
 source "$script_dir/deployment/lib/container/django.sh"
 
-APP_VERSION="1.0.0"
+APP_VERSION="1.0.1"
 APPLICATION_NAME="RELECOV Platform"
 CONTAINER_INSTALL_VERSION="0.1.0"
 
