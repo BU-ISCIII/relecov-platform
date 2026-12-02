@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-02
+
+- [Sarai Varona](https://github.com/svarona)
+
+### Added
+- Added `relecov-iskylims` repository URL configuration as a deployment dependency.
+- Added `conf/requirements.in` to document direct application dependencies.
+
+### Changed
+
+- Improved installation and upgrade procedures to handle both the main repository and its dependencies, select approved revisions, and record deployed commits.
+- Updated post-deployment permission repair and verification instructions.
+- Regenerated locked dependencies in `conf/requirements.txt`.
+- Updated `DJANGO_ALLOWED_HOSTS` guidance to include local health-check hosts and exact production DNS names.
+
+### Fixed
+
+- Improved the smoke test by supporting explicit Compose and environment file paths and validating the environment file before execution.
+
+
 ## [1.0.0] - 2026-11-10
 
 First stable release of the RELECOV Platform. It covers everything built since the repository was created in March 2022: metadata handling, bioinformatics data ingestion, the REST API, the iSkyLIMS integration, the public and private dashboards, the user documentation, and a containerised production deployment that follows the BU-ISCIII deployment standard.
