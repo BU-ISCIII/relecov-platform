@@ -148,7 +148,7 @@ services:
       retries: 30
       start_period: 30s
     volumes:
-      - nextstrain_data:${NEXTSTRAIN_DATA_DIR:-/data}
+      - nextstrain_data:${NEXTSTRAIN_DATA_DIR:-/data}:ro,Z
       - /etc/localtime:/etc/localtime:ro
       - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
     networks: [deployment_net]
